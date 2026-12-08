@@ -139,11 +139,18 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Blocks.cpp" />
+    <ClCompile Include="Blocks_Children.cpp" />
+    <ClCompile Include="Colors.cpp" />
+    <ClCompile Include="Position.cpp" />
     <ClCompile Include="Raylib_Tetris.cpp" />
     <ClCompile Include="Grid.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Blocks.h" />
+    <ClInclude Include="Colors.h" />
     <ClInclude Include="Grid.h" />
+    <ClInclude Include="Positions.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

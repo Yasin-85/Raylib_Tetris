@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Raylib_Tetris.vcxproj" />
+  <Project Path="Raylib_Tetris.vcxproj" Id="683a64b4-d3f8-4007-9a87-f11891b663bf" />
 </Solution>
