@@ -6,7 +6,7 @@ int main()
 {
 	Color dark_blue = { 44, 44, 127, 255 };
 
-	InitWindow(300, 600, "Raylib - Tetris");
+	InitWindow(600, 800, "Raylib - Tetris");
 	SetTargetFPS(60);
 
 	Grid grid{};
@@ -17,6 +17,8 @@ int main()
 	{
 		BeginDrawing();
 		ClearBackground(dark_blue);
+
+		grid.draw();
 		
 		EndDrawing();
 	}
