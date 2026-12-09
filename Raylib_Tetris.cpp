@@ -16,6 +16,7 @@ int main()
 		BeginDrawing();
 		ClearBackground(dark_blue);
 
+		game.handle_input();
 		game.draw();
 
 		EndDrawing();

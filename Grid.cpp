@@ -28,6 +28,15 @@ void Grid::print()
 	}
 }
 
+bool Grid::is_cell_outside(int row, int column)
+{
+	if (row >= 0 && row < numrows && column >= 0 && column < numcols)
+		return false;
+
+	else
+		return true;
+}
+
 void Grid::draw()
 {
 	for (int row = 0; row < numrows; row++)

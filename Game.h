@@ -13,6 +13,8 @@ private:
 	Block current_block;
 	Block next_block;
 
+	bool is_block_outside();
+
 public:
 
 	Grid grid;
@@ -20,6 +22,7 @@ public:
 	Block get_random_block();
 	std::vector<Block> get_all_blocks();
 
+	void handle_input();
 	void draw();
 
 	Game();
