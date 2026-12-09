@@ -38,6 +38,16 @@ void Block::rotate()
 	}
 }
 
+void Block::undo_rotation()
+{
+	rotation_state--;
+
+	if (rotation_state == -1)
+	{
+		rotation_state = cells.size();
+	}
+}
+
 std::pair<int, int> Block::get_overflow(int numrows, int numcols)
 {
 	std::vector<Position> tiles = get_cell_positions();

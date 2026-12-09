@@ -47,6 +47,18 @@ bool Grid::is_cell_outside(int row, int column)
 		return true;
 }
 
+bool Grid::is_cell_empty(int row, int column)
+{
+	if (grid[row][column] == 0)
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
 void Grid::draw()
 {
 	for (int row = 0; row < numrows; row++)

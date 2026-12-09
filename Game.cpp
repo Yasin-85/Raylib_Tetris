@@ -4,6 +4,19 @@
 #include <random>
 #include <vector>
 
+void Game::lock_block()
+{
+	std::vector<Position> tiles = current_block.get_cell_positions();
+
+	for (Position item : tiles)
+	{
+		grid.grid[item.row][item.column] = current_block.id;
+	}
+
+	current_block = next_block;
+	next_block = get_random_block();
+}
+
 bool Game::is_block_outside() 
 {
 	std::vector<Position> tiles = current_block.get_cell_positions();
@@ -21,9 +34,30 @@ void Game::rotate_block()
 {
 	current_block.rotate();
 
-	std::pair<int, int> overflow = current_block.get_overflow(grid.get_numrows(), grid.get_numcols());
+	if (block_fits() == false)
+	{
+		current_block.undo_rotation();
+	}
+	else
+	{
+		std::pair<int, int> overflow = current_block.get_overflow(grid.get_numrows(), grid.get_numcols());
 
-	current_block.move(overflow.first, overflow.second);
+		current_block.move(overflow.first, overflow.second);
+	}
+}
+
+bool Game::block_fits()
+{
+	std::vector<Position> tiles = current_block.get_cell_positions();
+
+	for (Position item : tiles)
+	{
+		if (grid.is_cell_empty(item.row, item.column) == false)
+		{
+			return false;
+		}
+	}
+	return true;
 }
 
 Block Game::get_random_block()
@@ -51,6 +85,33 @@ std::vector<Block> Game::get_all_blocks()
 	return { IBlock(), JBlock(), LBlock(), OBlock(), SBlock(), TBlock(), ZBlock() };
 }
 
+void Game::move_block_down()
+{
+	current_block.move(1, 0);
+
+	if (is_block_outside() || block_fits() == false)
+	{
+		current_block.move(-1, 0);
+		lock_block();
+	}
+}
+
+void Game::move_block_right()
+{
+	current_block.move(0, 1);
+
+	if (is_block_outside() || block_fits() == false)
+		current_block.move(0, -1);
+}
+
+void Game::move_block_left()
+{
+	current_block.move(0, -1);
+
+	if (is_block_outside() || block_fits() == false)
+		current_block.move(0, 1);
+}
+
 void Game::handle_input()
 {
 	int key_pressed = GetKeyPressed();
@@ -60,30 +121,21 @@ void Game::handle_input()
 	case KEY_A:
 	case KEY_LEFT:
 
-		current_block.move(0, -1);
-
-		if (is_block_outside())
-			current_block.move(0, 1);
+		move_block_left();
 
 		break;
 
 	case KEY_D:
 	case KEY_RIGHT:
 
-		current_block.move(0, 1);
-		
-		if (is_block_outside())
-			current_block.move(0, -1);
+		move_block_right();
 
 		break;
 
 	case KEY_S:
 	case KEY_DOWN:
 
-		current_block.move(1, 0);
-
-		if (is_block_outside())
-			current_block.move(-1, 0);
+		move_block_down();
 
 		break;
 

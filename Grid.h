@@ -21,6 +21,7 @@ public:
 	void initialize();
 	void print();
 	bool is_cell_outside(int row, int column);
+	bool is_cell_empty(int row, int column);
 
 	void draw();
 

@@ -23,6 +23,7 @@ public:
 	void draw();
 	void move(int rows, int columns);
 	void rotate();
+	void undo_rotation();
 	std::pair<int, int> get_overflow(int numrows, int numcols);
  	std::vector<Position> get_cell_positions();
 
