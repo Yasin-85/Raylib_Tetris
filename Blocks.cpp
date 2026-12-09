@@ -28,6 +28,58 @@ void Block::move(int rows, int columns)
 	column_offset += columns;
 }
 
+void Block::rotate()
+{
+	rotation_state++;
+
+	if (rotation_state == cells.size())
+	{
+		rotation_state = 0;
+	}
+}
+
+std::pair<int, int> Block::get_overflow(int numrows, int numcols)
+{
+	std::vector<Position> tiles = get_cell_positions();
+
+	int min_row = 0;
+	int max_row = 0;
+	int min_column = 0;
+	int max_column = 0;
+
+	for (Position item : tiles)
+	{
+		if (item.row < min_row)
+			min_row = item.row;
+
+		if (item.row > max_row)
+			max_row = item.row;
+
+		if (item.column < min_column)
+			min_column = item.column;
+
+		if (item.column > max_column)
+			max_column = item.column;
+	}
+
+	int row_offset = 0;
+	int column_offset = 0;
+
+	if (min_row < 0)
+		row_offset = -min_row;
+
+	else if (max_row >= numrows)
+		row_offset = 19 - max_row;
+
+	if (min_column < 0)
+		column_offset = -min_column;
+
+	else if (max_column >= numcols)
+		column_offset = 9 - max_column;
+
+	return { row_offset, column_offset };
+}
+
 std::vector<Position> Block::get_cell_positions()
 {
 	std::vector<Position> tiles = cells[rotation_state];

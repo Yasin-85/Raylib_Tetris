@@ -17,6 +17,15 @@ bool Game::is_block_outside()
 	return false;
 }
 
+void Game::rotate_block()
+{
+	current_block.rotate();
+
+	std::pair<int, int> overflow = current_block.get_overflow(grid.get_numrows(), grid.get_numcols());
+
+	current_block.move(overflow.first, overflow.second);
+}
+
 Block Game::get_random_block()
 {
 	if (blocks.empty())
@@ -24,7 +33,12 @@ Block Game::get_random_block()
 		blocks = get_all_blocks();
 	}
 
-	int random_index = rand() % blocks.size();
+	std::random_device rd;
+	std::mt19937 gen(rd());
+
+	std::uniform_int_distribution<int> dist(1, 100);
+
+	int random_index = dist(gen) % blocks.size();
 	Block block = blocks[random_index];
 	
 	blocks.erase(blocks.begin() + random_index);
@@ -70,6 +84,13 @@ void Game::handle_input()
 
 		if (is_block_outside())
 			current_block.move(-1, 0);
+
+		break;
+
+	case KEY_W:
+	case KEY_UP:
+
+		rotate_block();
 
 		break;
 

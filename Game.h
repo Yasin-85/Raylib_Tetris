@@ -14,6 +14,7 @@ private:
 	Block next_block;
 
 	bool is_block_outside();
+	void rotate_block();
 
 public:
 

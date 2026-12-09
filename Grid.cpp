@@ -4,6 +4,16 @@
 #include <raylib.h>
 #include <iostream>
 
+int Grid::get_numrows()
+{
+	return numrows;
+}
+
+int Grid::get_numcols()
+{
+	return numcols;
+}
+
 void Grid::initialize()
 {
 	for (int row = 0; row < numrows; row++)

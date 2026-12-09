@@ -2,6 +2,7 @@
 
 #include <map>
 #include <vector>
+#include <utility>
 
 #include "Positions.h"
 #include "Colors.h"
@@ -21,7 +22,9 @@ public:
 
 	void draw();
 	void move(int rows, int columns);
-	std::vector<Position> get_cell_positions();
+	void rotate();
+	std::pair<int, int> get_overflow(int numrows, int numcols);
+ 	std::vector<Position> get_cell_positions();
 
 	Block();
 };

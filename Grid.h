@@ -15,6 +15,9 @@ public:
 
 	int grid[20][10];
 
+	int get_numrows();
+	int get_numcols();
+
 	void initialize();
 	void print();
 	bool is_cell_outside(int row, int column);
