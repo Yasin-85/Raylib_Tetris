@@ -1,7 +1,6 @@
 #include <raylib.h>
 
-#include "Grid.h"
-#include "Blocks_Children.cpp"
+#include "Game.h"
 
 int main()
 {
@@ -10,19 +9,15 @@ int main()
 	InitWindow(300, 600, "Raylib - Tetris");
 	SetTargetFPS(60);
 
-	Grid grid{};
-
-	grid.print();
-
-	TBlock block;
+	Game game{};
 
 	while (WindowShouldClose() == false)
 	{
 		BeginDrawing();
 		ClearBackground(dark_blue);
 
-		grid.draw();
-		block.draw();
+		game.draw();
+
 		EndDrawing();
 	}
 

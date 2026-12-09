@@ -142,6 +142,7 @@
     <ClCompile Include="Blocks.cpp" />
     <ClCompile Include="Blocks_Children.cpp" />
     <ClCompile Include="Colors.cpp" />
+    <ClCompile Include="Game.cpp" />
     <ClCompile Include="Position.cpp" />
     <ClCompile Include="Raylib_Tetris.cpp" />
     <ClCompile Include="Grid.cpp" />
@@ -149,6 +150,7 @@
   <ItemGroup>
     <ClInclude Include="Blocks.h" />
     <ClInclude Include="Colors.h" />
+    <ClInclude Include="Game.h" />
     <ClInclude Include="Grid.h" />
     <ClInclude Include="Positions.h" />
   </ItemGroup>

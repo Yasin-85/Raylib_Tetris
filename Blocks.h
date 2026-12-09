@@ -11,7 +11,7 @@ class Block
 private:
 
 	std::vector<Color> colors;
-	int cell_size, rotation_state;
+	int cell_size, rotation_state, row_offset, column_offset;
 
 public:
 
@@ -20,6 +20,8 @@ public:
 	int id;
 
 	void draw();
+	void move(int rows, int columns);
+	std::vector<Position> get_cell_positions();
 
 	Block();
 };
