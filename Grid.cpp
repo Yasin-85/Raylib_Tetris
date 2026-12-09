@@ -4,6 +4,35 @@
 #include <raylib.h>
 #include <iostream>
 
+bool Grid::is_row_full(int row)
+{
+	for (int column = 0; column < numcols; column++)
+	{
+		if (grid[row][column] == 0)
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+void Grid::clear_row(int row)
+{
+	for (int column = 0; column < numcols; column++)
+	{
+		grid[row][column] = 0;
+	}
+}
+
+void Grid::move_down_rows(int row, int num_rows)
+{
+	for (int column = 0; column < numcols; column++)
+	{
+		grid[row + num_rows][column] = grid[row][column];
+		grid[row][column] = 0;
+	}
+}
+
 int Grid::get_numrows()
 {
 	return numrows;
@@ -57,6 +86,26 @@ bool Grid::is_cell_empty(int row, int column)
 	{
 		return false;
 	}
+}
+
+int Grid::clear_full_rows()
+{
+	int completed{ 0 };
+
+	for (int row = numrows - 1; row >= 0; row--)
+	{
+		if (is_row_full(row))
+		{
+			clear_row(row);
+			completed++;
+		}
+		else if (completed > 0)
+		{
+			move_down_rows(row, completed);
+		}
+	}
+
+	return completed;
 }
 
 void Grid::draw()

@@ -32,7 +32,7 @@ int main()
 	{
 		game.handle_input();
 		
-		if (event_triggered(0.5))
+		if (event_triggered(0.2))
 		{
 			game.move_block_down();
 		}
