@@ -17,6 +17,7 @@ private:
 	bool is_block_outside();
 	void rotate_block();
 	bool block_fits();
+	void reset_game();
 
 public:
 
@@ -24,6 +25,8 @@ public:
 
 	Block get_random_block();
 	std::vector<Block> get_all_blocks();
+
+	bool game_over;
 
 	void move_block_down();
 	void move_block_right();

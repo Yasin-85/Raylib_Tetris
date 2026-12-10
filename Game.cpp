@@ -14,6 +14,12 @@ void Game::lock_block()
 	}
 
 	current_block = next_block;
+
+	if (block_fits() == false)
+	{
+		game_over = true;
+	}
+
 	next_block = get_random_block();
 
 	grid.clear_full_rows();
@@ -34,17 +40,20 @@ bool Game::is_block_outside()
 
 void Game::rotate_block()
 {
-	current_block.rotate();
-
-	if (block_fits() == false)
+	if (!game_over)
 	{
-		current_block.undo_rotation();
-	}
-	else
-	{
-		std::pair<int, int> overflow = current_block.get_overflow(grid.get_numrows(), grid.get_numcols());
+		current_block.rotate();
 
-		current_block.move(overflow.first, overflow.second);
+		if (block_fits() == false)
+		{
+			current_block.undo_rotation();
+		}
+		else
+		{
+			std::pair<int, int> overflow = current_block.get_overflow(grid.get_numrows(), grid.get_numcols());
+
+			current_block.move(overflow.first, overflow.second);
+		}
 	}
 }
 
@@ -60,6 +69,15 @@ bool Game::block_fits()
 		}
 	}
 	return true;
+}
+
+void Game::reset_game()
+{
+	grid.initialize();
+	blocks = get_all_blocks();
+
+	current_block = get_random_block();
+	next_block = get_random_block();
 }
 
 Block Game::get_random_block()
@@ -89,34 +107,49 @@ std::vector<Block> Game::get_all_blocks()
 
 void Game::move_block_down()
 {
-	current_block.move(1, 0);
-
-	if (is_block_outside() || block_fits() == false)
+	if (!game_over)
 	{
-		current_block.move(-1, 0);
-		lock_block();
+		current_block.move(1, 0);
+
+		if (is_block_outside() || block_fits() == false)
+		{
+			current_block.move(-1, 0);
+			lock_block();
+		}
 	}
 }
 
 void Game::move_block_right()
 {
-	current_block.move(0, 1);
+	if (!game_over)
+	{
+		current_block.move(0, 1);
 
-	if (is_block_outside() || block_fits() == false)
-		current_block.move(0, -1);
+		if (is_block_outside() || block_fits() == false)
+			current_block.move(0, -1);
+	}
 }
 
 void Game::move_block_left()
 {
-	current_block.move(0, -1);
+	if (!game_over)
+	{
+		current_block.move(0, -1);
 
-	if (is_block_outside() || block_fits() == false)
-		current_block.move(0, 1);
+		if (is_block_outside() || block_fits() == false)
+			current_block.move(0, 1);
+	}
 }
 
 void Game::handle_input()
 {
 	int key_pressed = GetKeyPressed();
+
+	if (game_over && key_pressed != 0)
+	{
+		game_over = false;
+		reset_game();
+	}
 
 	switch (key_pressed)
 	{
@@ -165,4 +198,5 @@ Game::Game()
 	blocks = get_all_blocks();
 	current_block = get_random_block();
 	next_block = get_random_block();
+	game_over = false;
 }
