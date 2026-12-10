@@ -9,7 +9,7 @@ void Block::draw()
 
 	for (Position item : tiles)
 	{
-		DrawRectangle(item.column * cell_size + 1, item.row * cell_size + 1, cell_size - 1, cell_size - 1, colors[id]);
+		DrawRectangle(item.column * cell_size + 11, item.row * cell_size + 11, cell_size - 1, cell_size - 1, colors[id]);
 	}
 }
 

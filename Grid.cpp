@@ -115,7 +115,7 @@ void Grid::draw()
 		for (int column = 0; column < numcols; column++)
 		{
 			int cell_value = grid[row][column]; 
-			DrawRectangle(column * cell_size + 1, row * cell_size + 1, cell_size - 1, cell_size - 1, colors[cell_value]);
+			DrawRectangle(column * cell_size + 11, row * cell_size + 11, cell_size - 1, cell_size - 1, colors[cell_value]);
 		}
 	}
 }
