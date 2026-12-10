@@ -20,7 +20,7 @@ public:
 
 	int id;
 
-	void draw();
+	void draw(int offset_x = 11, int offset_y = 11);
 	void move(int rows, int columns);
 	void rotate();
 	void undo_rotation();

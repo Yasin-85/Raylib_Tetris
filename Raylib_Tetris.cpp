@@ -1,4 +1,5 @@
 #include <raylib.h>
+#include <iostream>
 
 #include "Game.h"
 #include "Colors.h"
@@ -22,6 +23,8 @@ bool event_triggered(double interval)
 
 int main()
 {
+	bool paused{ false };
+
 	InitWindow(500, 620, "Raylib - Tetris");
 	SetTargetFPS(60);
 
@@ -31,9 +34,9 @@ int main()
 
 	while (WindowShouldClose() == false)
 	{
-		game.handle_input();
+		game.handle_input(paused);
 		
-		if (event_triggered(0.2))
+		if (event_triggered(0.2) && !paused)
 		{
 			game.move_block_down();
 		}
@@ -43,9 +46,16 @@ int main()
 
 		DrawTextEx(font, "Score", {365, 15}, 38, 2, WHITE);
 		DrawRectangleRounded({ 320, 55, 170, 60 }, 0.3, 6, light_blue);
-
+		char score_text[10];
+		sprintf_s(score_text, "%d", game.score);
+		Vector2 text_size = MeasureTextEx(font, score_text, 38, 2);
+		DrawTextEx(font, score_text, { 320 + (170 - text_size.x) / 2, 65 }, 38, 2, WHITE);
+		
 		DrawTextEx(font, "Next", { 370, 175 }, 38, 2, WHITE);
 		DrawRectangleRounded({ 320, 215, 170, 180 }, 0.3, 6, light_blue);
+
+		if (paused)
+			DrawTextEx(font, "Paused", { 350, 500 }, 38, 2, WHITE);
 
 		if (game.game_over)
 			DrawTextEx(font, "GAME OVER", { 320, 450 }, 38, 2, WHITE);

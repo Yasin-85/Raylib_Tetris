@@ -22,7 +22,9 @@ void Game::lock_block()
 
 	next_block = get_random_block();
 
-	grid.clear_full_rows();
+	int rows_cleared = grid.clear_full_rows();
+
+	update_score(rows_cleared, 0);
 }
 
 bool Game::is_block_outside() 
@@ -78,6 +80,16 @@ void Game::reset_game()
 
 	current_block = get_random_block();
 	next_block = get_random_block();
+
+	score = 0;
+}
+
+void Game::update_score(int lines_cleared, int moved_down_points)
+{
+	if (lines_cleared > 0)
+		score += (200 * lines_cleared) - 100;
+
+	score += moved_down_points;
 }
 
 Block Game::get_random_block()
@@ -141,7 +153,7 @@ void Game::move_block_left()
 	}
 }
 
-void Game::handle_input()
+void Game::handle_input(bool &paused)
 {
 	int key_pressed = GetKeyPressed();
 
@@ -149,6 +161,7 @@ void Game::handle_input()
 	{
 		game_over = false;
 		reset_game();
+		return;
 	}
 
 	switch (key_pressed)
@@ -171,6 +184,7 @@ void Game::handle_input()
 	case KEY_DOWN:
 
 		move_block_down();
+		update_score(0, 1);
 
 		break;
 
@@ -179,6 +193,10 @@ void Game::handle_input()
 
 		rotate_block();
 
+		break;
+
+	case KEY_SPACE:
+		paused = not paused;
 		break;
 
 	default:
@@ -190,6 +208,21 @@ void Game::draw()
 {
 	grid.draw();
 	current_block.draw();
+
+	switch (next_block.id)
+	{
+	case 3:
+		next_block.draw(255, 290);
+		break;
+
+	case 4:
+		next_block.draw(255, 280);
+		break;
+
+	default:
+		next_block.draw(270, 270);
+		break;
+	}
 }
 
 Game::Game()
@@ -199,4 +232,5 @@ Game::Game()
 	current_block = get_random_block();
 	next_block = get_random_block();
 	game_over = false;
+	score = 0;
 }

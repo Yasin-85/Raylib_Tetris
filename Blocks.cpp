@@ -3,13 +3,13 @@
 #include <vector>
 #include <raylib.h>
 
-void Block::draw()
+void Block::draw(int offset_x, int offset_y)
 {
 	std::vector<Position> tiles = get_cell_positions();
 
 	for (Position item : tiles)
 	{
-		DrawRectangle(item.column * cell_size + 11, item.row * cell_size + 11, cell_size - 1, cell_size - 1, colors[id]);
+		DrawRectangle(item.column * cell_size + offset_x, item.row * cell_size + offset_y, cell_size - 1, cell_size - 1, colors[id]);
 	}
 }
 
