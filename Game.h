@@ -15,6 +15,10 @@ private:
 	Grid grid;
 
 	Block get_random_block();
+
+	Sound rotate_sound;
+	Sound clear_sound;
+
 	std::vector<Block> get_all_blocks();
 
 	void lock_block();
@@ -32,10 +36,13 @@ public:
 	bool game_over;
 	int score;
 
+	Music music;
+
 	void move_block_down();
 
 	void handle_input(bool &paused);
 	void draw();
 
 	Game();
+	~Game();
 };

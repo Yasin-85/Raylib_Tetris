@@ -23,8 +23,11 @@ void Game::lock_block()
 	next_block = get_random_block();
 
 	int rows_cleared = grid.clear_full_rows();
-
-	update_score(rows_cleared, 0);
+	if (rows_cleared > 0)
+	{
+		PlaySound(clear_sound);
+		update_score(rows_cleared, 0);
+	}
 }
 
 bool Game::is_block_outside() 
@@ -55,6 +58,7 @@ void Game::rotate_block()
 			std::pair<int, int> overflow = current_block.get_overflow(grid.get_numrows(), grid.get_numcols());
 
 			current_block.move(overflow.first, overflow.second);
+			PlaySound(rotate_sound);
 		}
 	}
 }
@@ -233,4 +237,20 @@ Game::Game()
 	next_block = get_random_block();
 	game_over = false;
 	score = 0;
+
+	InitAudioDevice();
+	music = LoadMusicStream("Sounds/music.mp3");
+	PlayMusicStream(music);
+
+	rotate_sound = LoadSound("Sounds/rotate.mp3");
+	clear_sound = LoadSound("Sounds/clear.mp3");
+}
+
+Game::~Game()
+{
+	UnloadMusicStream(music);
+	UnloadSound(rotate_sound);
+	UnloadSound(clear_sound);
+
+	CloseAudioDevice();
 }

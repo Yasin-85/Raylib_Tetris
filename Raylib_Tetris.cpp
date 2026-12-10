@@ -34,6 +34,7 @@ int main()
 
 	while (WindowShouldClose() == false)
 	{
+		UpdateMusicStream(game.music);
 		game.handle_input(paused);
 		
 		if (event_triggered(0.2) && !paused)
